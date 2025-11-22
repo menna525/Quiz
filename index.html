@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+
+    <link rel="stylesheet" href="css/styles.css">
+    <title>Document</title>
+</head>
+
+<body>
+
+
+    <!-- ===== Side Menu ===== -->
+    <nav id="sideMenu" class="closed">
+        <div class="menu-content">
+            <ul>
+                <li data-section="search">Search</li>
+                <li data-section="categories">Categories</li>
+                <li data-section="area">Area</li>
+                <li data-section="ingredients">Ingredients</li>
+                <li data-section="contact">Contact Us</li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ===== Open/Close Button ===== -->
+    <button id="menuBtn">☰</button>
+
+    <!-- ===== Main Content ===== -->
+    <div id="content">
+        <!-- Default Meals Section -->
+        <div id="defaultMealsSection" class="section"></div>
+
+    </div>
+
+
+    <div id="searchSection" class="section">
+        <h2>Search Meals</h2>
+        <input type="text" id="searchByName" placeholder="Search by meal name" />
+        <input type="text" id="searchByLetter" placeholder="Search by first letter" maxlength="1" />
+
+        <!-- مكان عرض النتائج -->
+        <div id="searchResults"></div>
+    </div>
+
+    <div id="mealDetailsSection" class="section">
+        <!-- مكان تفاصيل الـ Meal -->
+    </div>
+    <!-- Categories Section -->
+    <div id="categoriesSection" class="section"></div>
+
+    <!-- Area Section -->
+    <div id="areaSection" class="section"></div>
+
+    <!-- Ingredients Section -->
+    <div id="ingredientsSection" class="section"></div>
+
+    <!-- Contact Us Section -->
+    <div id="contactSection" class="section">
+        <h2>Contact Us</h2>
+        <form id="contactForm">
+            <input type="text" id="name" placeholder="Your Name" required />
+            <input type="email" id="email" placeholder="Your Email" required />
+            <input type="text" id="phone" placeholder="Your Phone" required />
+            <input type="password" id="password" placeholder="Your Password" required />
+            <button type="submit" id="submitBtn" disabled>Submit</button>
+        </form>
+    </div>
+
+
+
+
+
+
+    <script src="js/main.js"></script>
+    <script src="js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

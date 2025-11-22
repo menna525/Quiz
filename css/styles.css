@@ -1,0 +1,247 @@
+/* ===== Reset ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #000000;
+}
+
+/* ===== Side Menu ===== */
+#sideMenu {
+  width: 250px;
+  height: 100vh;
+  background: #111;
+  color: #fff;
+  position: fixed;
+  left: -250px;
+  top: 0;
+  padding-top: 50px;
+  transition: 0.4s;
+  z-index: 10;
+}
+
+#sideMenu.open {
+  left: 0;
+}
+
+#sideMenu ul {
+  list-style: none;
+  padding: 20px;
+}
+
+#sideMenu ul li {
+  margin: 20px 0;
+  cursor: pointer;
+  font-size: 18px;
+  transition: 0.3s;
+}
+
+#sideMenu ul li:hover {
+  margin-left: 10px;
+}
+
+/* ===== Menu Button ===== */
+#menuBtn {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  font-size: 30px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  z-index: 11;
+  color: aliceblue;
+}
+
+/* ===== Content Area ===== */
+#content {
+  padding: 40px;
+  margin-left: 20px;
+}
+/* ===== Search Section ===== */
+.section {
+  display: none; /* هنعمل show لما المستخدم يضغط على Search */
+}
+
+#searchSection input {
+  padding: 10px;
+  margin: 10px 0;
+  width: 100%;
+  max-width: 300px;
+  font-size: 16px;
+}
+
+/* Container مشترك لكل الـ meals sections */
+.searchResults {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 4 أعمدة متساوية */
+  gap: 20px; /* المسافة بين الكروت */
+  width: 100%; /* يملأ الشاشة بالكامل */
+  margin: 20px 0;
+  justify-items: stretch; /* الكروت تبقى بنفس العرض */
+}
+
+/* الكروت */
+.meal-card {
+  width: 100%; /* ياخد كل مساحة الـ grid cell */
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: transform 0.3s;
+  text-align: center;
+}
+
+.meal-card:hover {
+  transform: scale(1.05);
+}
+
+.meal-card img {
+  width: 100%;
+  height: 230px; /* ثابتة عشان يبقى شكل متناسق */
+  object-fit: cover;
+}
+
+.meal-card h3 {
+  padding: 10px;
+  font-size: 16px;
+}
+
+/* Responsive */
+@media screen and (max-width: 1024px) {
+  .searchResults {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .searchResults {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .searchResults {
+    grid-template-columns: 1fr;
+  }
+}
+
+#mealDetailsSection img {
+  width: 100%;
+  max-width: 400px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+#mealDetailsSection h2 {
+  margin-bottom: 10px;
+}
+
+#mealDetailsSection p {
+  margin-bottom: 10px;
+  line-height: 1.5;
+}
+
+.details-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.recipes-list {
+  list-style: disc;
+  margin-left: 20px;
+  margin-bottom: 10px;
+}
+
+.tags {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.tags span {
+  background-color: #f39c12;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-size: 14px;
+}
+.section {
+  display: none;
+  margin-top: 20px;
+}
+#contactSection {
+  max-width: 500px; /* عشان يبقى مش كبير على الشاشة */
+  margin: 40px auto; /* في النص */
+  padding: 30px;
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+#contactSection h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #f39c12;
+  font-size: 28px;
+}
+
+#contactSection form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+#contactSection input {
+  padding: 12px;
+  font-size: 16px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  transition: 0.3s;
+}
+
+#contactSection input:focus {
+  border-color: #f39c12;
+  box-shadow: 0 0 5px rgba(243, 156, 18, 0.5);
+  outline: none;
+}
+
+#contactSection button {
+  padding: 12px;
+  font-size: 18px;
+  border: none;
+  background-color: #f39c12;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#contactSection button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+#contactSection button:hover:not(:disabled) {
+  background-color: #e08e0b;
+}
+@media screen and (max-width: 600px) {
+  #contactSection {
+    width: 90%;
+    padding: 20px;
+  }
+
+  #contactSection h2 {
+    font-size: 24px;
+  }
+
+  #contactSection button {
+    font-size: 16px;
+  }
+}
